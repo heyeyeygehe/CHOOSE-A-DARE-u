@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080000">
+<title>HORRIFICALLY 2.0</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Orbitron:wght@500;700;900&family=Poppins:wght@400;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#070505;color:white;
+ font-family:Poppins,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(circle at 50% 30%,#49000055,transparent 60%),
+ linear-gradient(#080000,#120303,#030303);
+}
+#intro,#cinema{
+ position:fixed;inset:0;background:#030000;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;z-index:100;
+}
+#intro h1{
+ color:#ff1717;font-family:Orbitron;
+ letter-spacing:4px;text-align:center;
+ font-size:clamp(22px,6vw,38px);
+ text-shadow:0 0 25px red;
+ animation:pulse .6s infinite alternate;
+}
+#intro{animation:introOut .4s ease 1s forwards}
+@keyframes pulse{to{transform:scale(1.06);opacity:.65}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+#cinema{
+ z-index:90;pointer-events:none;
+ animation:cinemaOut .8s ease 2.7s forwards;
+}
+#cinema h1{
+ font-family:Creepster;
+ font-size:clamp(60px,14vw,110px);
+ color:#ff1717;text-align:center;
+ text-shadow:0 0 20px red,0 0 65px #a00000;
+ animation:terror .8s infinite alternate;
+}
+#cinema p{letter-spacing:6px;color:#aaa;font-size:11px;margin-top:20px}
+@keyframes terror{
+ from{transform:scale(.85);filter:blur(2px)}
+ to{transform:scale(1.08);filter:blur(0)}
+}
+@keyframes cinemaOut{to{opacity:0;visibility:hidden}}
+
+main{
+ max-width:650px;margin:auto;padding:28px 17px 50px;
+ text-align:center;animation:entrance 1s ease 2.8s both;
+}
+@keyframes entrance{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.logo{
+ font-family:Creepster;color:#ff1717;
+ font-size:clamp(53px,12vw,85px);
+ text-shadow:0 0 15px red,0 0 40px #7d0000;
+}
+.subtitle{
+ font-family:Orbitron;letter-spacing:4px;
+ font-size:11px;color:#aaa;margin:5px 0 28px;
+}
+.panel{
+ background:linear-gradient(145deg,#1c0c0c,#090707);
+ border:1px solid #571414;
+ border-radius:17px;padding:25px 19px;
+ box-shadow:0 0 35px #c0000020;
+}
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .45s ease}
+@keyframes screenIn{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h2{
+ font-family:Orbitron;font-size:19px;
+ color:#ff3030;margin-bottom:17px;
+}
+p{line-height:1.7}
+.muted{color:#999;font-size:12px;margin:12px 0}
+input{
+ width:100%;padding:15px;background:#080808;
+ color:white;border:1px solid #612020;
+ border-radius:9px;font-size:15px;margin:12px 0 20px;
+ outline:none;
+}
+input:focus{border-color:red}
+button{
+ cursor:pointer;border:0;font-family:Orbitron;
+ font-weight:700;transition:.2s;
+}
+button:hover{filter:brightness(1.3);transform:scale(1.025)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{
+ width:100%;padding:16px;border-radius:9px;
+ color:white;background:linear-gradient(90deg,#850000,#ed0000);
+ box-shadow:0 0 20px #ff000033;font-size:13px;
+}
+.secondary{
+ width:100%;padding:14px;border-radius:9px;
+ background:#292020;color:white;margin-top:12px;
+}
+.green{
+ width:100%;padding:15px;border-radius:9px;
+ background:#128c45;color:white;margin-top:12px;
+}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}
+.level{
+ padding:15px 5px;background:#100909;
+ border:1px solid #552020;border-radius:10px;color:#ddd;
+ font-size:11px;
+}
+.level.selected{background:#650000;border-color:#ff2929;box-shadow:0 0 15px #f00}
+.level strong{display:block;font-size:12px;margin-bottom:5px}
+.wheel-wrap{position:relative;width:205px;height:205px;margin:30px auto}
+.wheel{
+ width:100%;height:100%;border-radius:50%;
+ border:5px solid #9b1111;
+ background:conic-gradient(
+ #310000 0deg 45deg,#a00000 45deg 90deg,
+ #170000 90deg 135deg,#b50000 135deg 180deg,
+ #310000 180deg 225deg,#a00000 225deg 270deg,
+ #170000 270deg 315deg,#b50000 315deg 360deg
+ );
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 30px #ff000066;
+}
+.wheel span{
+ font-family:Creepster;font-size:55px;
+ color:white;text-shadow:0 0 15px red;
+}
+.pointer{
+ position:absolute;top:-15px;left:calc(50% - 12px);
+ border-left:12px solid transparent;
+ border-right:12px solid transparent;
+ border-top:25px solid white;z-index:2;
+}
+.spinning{animation:spin 2.8s cubic-bezier(.12,.7,.15,1) forwards}
+@keyframes spin{
+ to{transform:rotate(1800deg)}
+}
+.dare{
+ color:#ff3434;font-family:Orbitron;
+ font-size:clamp(17px,4.5vw,23px);
+ line-height:1.6;margin:23px 0;
+}
+.timer{
+ font-family:Orbitron;font-size:42px;
+ color:#ff2929;text-shadow:0 0 15px red;
+ margin:15px 0;
+}
+.timer.warning{animation:pulse .5s infinite alternate}
+.progress{
+ height:7px;background:#300;
+ border-radius:10px;overflow:hidden;margin:12px 0;
+}
+.progress div{
+ height:100%;width:100%;background:#f11;
+ transition:width 1s linear;
+}
+.questbox{
+ background:#110707;border:1px solid #711919;
+ border-radius:12px;padding:20px;margin:20px 0;
+}
+.stats{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0;
+}
+.stat{
+ background:#160909;border:1px solid #552020;
+ border-radius:10px;padding:14px;
+}
+.stat strong{display:block;color:#ff2929;font-size:25px;font-family:Orbitron}
+.stat small{color:#aaa}
+footer{margin-top:35px;color:#555;font-size:10px;letter-spacing:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.sound{
+ background:#211010;color:#fff;padding:10px 13px;border-radius:8px;
+ font-size:11px;
+}
+#flash{position:fixed;inset:0;background:red;opacity:0;pointer-events:none;z-index:80}
+.flash{animation:flash .3s}
+@keyframes flash{to{opacity:0}}
+@media(max-width:380px){
+ .levels{gap:5px}
+ .level{font-size:10px;padding:12px 2px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="flash"></div>
+
+<div id="intro"><h1>MADE BY ANIKET</h1></div>
+
+<div id="cinema">
+ <h1>HORRIFICALLY</h1>
+ <p>YOUR FEAR. YOUR CHOICE.</p>
+</div>
+
+<main>
+ <div class="topbar">
+  <span style="font-family:Orbitron;font-size:10px;color:#aaa">HORROR MODE</span>
+  <button class="sound" id="soundBtn" onclick="toggleSound()">🔊 SOUND ON</button>
+ </div>
+
+ <div class="logo">HORRIFICALLY</div>
+ <div class="subtitle">CHOOSE A DARE • FACE THE UNKNOWN</div>
+
+ <section id="home" class="panel screen active">
+  <h2>WELCOME TO THE NIGHT</h2>
+  <p class="muted">A challenge is waiting for you.</p>
+  <input id="player" maxlength="25" placeholder="Enter your name">
+  <button class="primary" onclick="startGame()">ENTER THE GAME</button>
+  <p class="muted">Choose your difficulty. Spin the wheel. Complete your quest.</p>
+ </section>
+
+ <section id="setup" class="panel screen">
+  <h2>CHOOSE YOUR DIFFICULTY</h2>
+  <div class="levels">
+   <button class="level selected" onclick="setLevel('easy',this)">
+    <strong>🟢 EASY</strong>Warm up
+   </button>
+   <button class="level" onclick="setLevel('medium',this)">
+    <strong>🟠 MEDIUM</strong>Challenge
+   </button>
+   <button class="level" onclick="setLevel('extreme',this)">
+    <strong>🔴 EXTREME</strong>Hard mode
+   </button>
+  </div>
+  <p class="muted">All challenges are designed to be safe and voluntary.</p>
+  <button class="primary" onclick="openWheel()">LET'S BEGIN</button>
+  <button class="secondary" onclick="go('home')">BACK</button>
+ </section>
+
+ <section id="game" class="panel screen">
+  <p class="muted" id="playerLabel"></p>
+  <h2>THE WHEEL OF FATE</h2>
+  <div class="wheel-wrap">
+   <div class="pointer"></div>
+   <div class="wheel" id="wheel"><span>?</span></div>
+  </div>
+  <p class="muted">THE WHEEL WILL DECIDE YOUR CHALLENGE.</p>
+  <button class="primary" id="spinBtn" onclick="spinWheel()">🎲 SPIN THE WHEEL</button>
+  <button class="secondary" onclick="go('setup')">CHANGE DIFFICULTY</button>
+ </section>
+
+ <section id="result" class="panel screen">
+  <p class="muted">THE WHEEL HAS SPOKEN</p>
+  <h2>YOUR DARE IS...</h2>
+  <div class="questbox">
+   <div id="levelLabel" class="muted"></div>
+   <div id="dareText" class="dare"></div>
+  </div>
+  <button class="primary" onclick="acceptDare()">ACCEPT THE QUEST</button>
+  <button class="secondary" onclick="spinAgain()">SPIN AGAIN</button>
+ </section>
+
+ <section id="quest" class="panel screen">
+  <p class="muted">MISSION IN PROGRESS</p>
+  <h2>COMPLETE YOUR QUEST</h2>
+  <div class="timer" id="timer">30</div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="questbox"><p id="questText"></p></div>
+  <p class="muted">Complete it before the countdown ends!</p>
+  <button class="primary" onclick="finish('COMPLETED')">✓ I COMPLETED IT</button>
+  <button class="secondary" onclick="finish('SKIPPED')">SKIP THIS DARE</button>
+ </section>
+
+ <section id="done" class="panel screen">
+  <h2 id="doneTitle">MISSION COMPLETE</h2>
+  <div class="questbox">
+   <p id="finalPlayer"></p>
+   <p class="dare" id="finalDare"></p>
+   <p id="finalStatus"></p>
+  </div>
+  <button class="green" onclick="sendWhatsApp()">SEND RESULT TO WHATSAPP</button>
+  <button class="primary" onclick="nextRound()">NEXT CHALLENGE</button>
+  <button class="secondary" onclick="showStats()">VIEW LEADERBOARD</button>
+ </section>
+
+ <section id="leaderboard" class="panel screen">
+  <h2>🏆 YOUR LEADERBOARD</h2>
+  <div class="stats">
+   <div class="stat"><strong id="completedCount">0</strong><small>Completed</small></div>
+   <div class="stat"><strong id="playedCount">0</strong><small>Played</small></div>
+  </div>
+  <div id="history" class="questbox"></div>
+  <button class="primary" onclick="nextRound()">PLAY AGAIN</button>
+  <button class="secondary" onclick="go('home')">HOME</button>
+ </section>
+
+ <footer>HORRIFICALLY 2.0 • MADE BY ANIKET</footer>
+</main>
+
+<script>
+
+// IMPORTANT: Put your WhatsApp number here.
+// Country code + number, digits only. Example format: 91XXXXXXXXXX
+const ADMIN_WHATSAPP = "91XXXXXXXXXX";
+
+const dares = {
+ easy:[
+  "Sing your favourite song for 30 seconds.",
+  "Do your funniest dance for one minute.",
+  "Tell a funny joke without laughing.",
+  "Speak like a news reporter for two minutes.",
+  "Imitate a cartoon character.",
+  "Draw a funny face in 30 seconds.",
+  "Give three people genuine compliments.",
+  "Describe your favourite film without naming it."
+ ],
+ medium:[
+  "Make a dramatic movie speech for one minute.",
+  "Tell everyone a funny and harmless embarrassing story.",
+  "Perform a 60-second comedy show.",
+  "Invent a horror story in one minute.",
+  "Speak like a robot for three minutes.",
+  "Try to make everyone laugh in 45 seconds.",
+  "Explain how to make tea like a scientist.",
+  "Create a new song using three random words."
+ ],
+ extreme:[
+  "Perform a full dramatic villain monologue.",
+  "Make up a hilarious advertisement for an ordinary object.",
+  "Give an imaginary award acceptance speech.",
+  "Perform a one-minute comedy stand-up routine.",
+  "Act out five emotions without speaking.",
+  "Tell a completely improvised story using five random words.",
+  "Perform a dramatic weather forecast.",
+  "Make a 60-second motivational speech about absolutely nothing."
+ ]
+};
+
+let player="";
+let difficulty="easy";
+let currentDare="";
+let status="";
+let timerInterval=null;
+let timeLeft=30;
+let soundOn=true;
+let audioContext=null;
+let played=0;
+let completed=0;
+let history=[];
+
+function go(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function startGame(){
+ const name=document.getElementById("player").value.trim();
+ if(!name){alert("Please enter your name!");return;}
+ player=name;
+ document.getElementById("playerLabel").textContent="PLAYER: "+player;
+ go("setup");
+}
+
+function setLevel(level,button){
+ difficulty=level;
+ document.querySelectorAll(".level").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+}
+
+function openWheel(){go("game");}
+
+function playTone(freq,duration,type="sine"){
+ if(!soundOn)return;
+ try{
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=type;
+  osc.frequency.value=freq;
+  gain.gain.setValueAtTime(.07,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+
+function toggleSound(){
+ soundOn=!soundOn;
+ document.getElementById("soundBtn").textContent=soundOn?"🔊 SOUND ON":"🔇 SOUND OFF";
+ if(soundOn)playTone(500,.15);
+}
+
+function spinWheel(){
+ const wheel=document.getElementById("wheel");
+ const button=document.getElementById("spinBtn");
+ button.disabled=true;
+ wheel.classList.remove("spinning");
+ void wheel.offsetWidth;
+ wheel.querySelector("span").textContent="?";
+ wheel.classList.add("spinning");
+
+ let ticks=0;
+ const tick=setInterval(()=>{
+  playTone(180+ticks*20,.06,"square");
+  ticks++;
+ },180);
+
+ setTimeout(()=>{
+  clearInterval(tick);
+  const list=dares[difficulty];
+  currentDare=list[Math.floor(Math.random()*list.length)];
+  wheel.classList.remove("spinning");
+  wheel.querySelector("span").textContent="!";
+  document.getElementById("dareText").textContent=currentDare;
+  document.getElementById("levelLabel").textContent="DIFFICULTY: "+difficulty.toUpperCase();
+  button.disabled=false;
+  go("result");
+  playTone(90,.7,"sawtooth");
+  const flash=document.getElementById("flash");
+  flash.classList.remove("flash");
+  void flash.offsetWidth;
+  flash.classList.add("flash");
+ },2900);
+}
+
+function spinAgain(){go("game");}
+
+function acceptDare(){
+ document.getElementById("questText").textContent=currentDare;
+ timeLeft=30;
+ document.getElementById("timer").textContent=timeLeft;
+ document.getElementById("progressBar").style.width="100%";
+ played++;
+ go("quest");
+ clearInterval(timerInterval);
+ timerInterval=setInterval(()=>{
+  timeLeft--;
+  document.getElementById("timer").textContent=timeLeft;
+  document.getElementById("progressBar").style.width=(timeLeft/30*100)+"%";
+  if(timeLeft<=10)document.getElementById("timer").classList.add("warning");
+  if(timeLeft<=0){
+   clearInterval(timerInterval);
+   finish("TIME EXPIRED");
+  }
+ },1000);
+}
+
+function finish(result){
+ clearInterval(timerInterval);
+ status=result;
+ document.getElementById("timer").classList.remove("warning");
+ if(result==="COMPLETED")completed++;
+ document.getElementById("finalPlayer").textContent="PLAYER: "+player;
+ document.getElementById("finalDare").textContent=currentDare;
+ document.getElementById("finalStatus").textContent="RESULT: "+status;
+ document.getElementById("doneTitle").textContent=
+  result==="COMPLETED"?"🔥 MISSION COMPLETE":"MISSION ENDED";
+ history.unshift({name:player,dare:currentDare,status:status});
+ history=history.slice(0,20);
+ go("done");
+ playTone(result==="COMPLETED"?650:160,.5);
+}
+
+function sendWhatsApp(){
+ const message=
+ "🔥 HORRIFICALLY 2.0 — GAME RESULT 🔥\n\n"+
+ "Player: "+player+"\n"+
+ "Difficulty: "+difficulty.toUpperCase()+"\n"+
+ "Dare: "+currentDare+"\n"+
+ "Result: "+status+"\n\n"+
+ "Made by Aniket.";
+
+ const number=ADMIN_WHATSAPP.replace(/\D/g,"");
+ const url=number.length>=10 && !number.includes("XXXXXXXXXX")
+ ? "https://wa.me/"+number+"?text="+encodeURIComponent(message)
+ : "https://wa.me/?text="+encodeURIComponent(message);
+
+ window.open(url,"_blank");
+}
+
+function showStats(){
+ document.getElementById("completedCount").textContent=completed;
+ document.getElementById("playedCount").textContent=played;
+ const historyBox=document.getElementById("history");
+ historyBox.innerHTML="";
+ if(history.length===0){
+  historyBox.textContent="No challenges recorded yet.";
+ }else{
+  history.forEach(item=>{
+   const row=document.createElement("p");
+   row.style.cssText="padding:9px 0;border-bottom:1px solid #442020;font-size:12px";
+   row.textContent=item.name+" — "+item.status+" — "+item.dare;
+   historyBox.appendChild(row);
+  });
+ }
+ go("leaderboard");
+}
+
+function nextRound(){
+ clearInterval(timerInterval);
+ document.getElementById("timer").classList.remove("warning");
+ go("game");
+}
+
+</script>
+</body>
+</html>
